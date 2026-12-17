@@ -84,8 +84,9 @@ def check_row(row, where):
 
 def main():
     train, held_out = load("dataset.jsonl"), load("eval.jsonl")
-    check(len(train) >= 800, f"dataset.jsonl has {len(train)} rows, need >=800")
-    check(len(held_out) == 100, f"eval.jsonl has {len(held_out)} rows, need 100")
+    check(len(train) >=2800, f"dataset.jsonl has {len(train)} rows, need >=2800")
+    check(len(held_out) >=310, f"eval.jsonl has {len(held_out)} rows, need >=310")
+    check(len({r["output"] for r in train}) == len(train), "unique train outputs == rows")
 
     train_outs = [check_row(r, f"dataset:{i}") for i, r in enumerate(train, 1)]
     eval_outs = [check_row(r, f"eval:{i}") for i, r in enumerate(held_out, 1)]
