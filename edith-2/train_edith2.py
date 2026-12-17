@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""EDITH-2: LoRA fine-tune Qwen2.5-1.5B-Instruct, 1500 pairs (v1 600 + 900 new).
+"""EDITH-2: LoRA fine-tune Qwen2.5-1.5B-Instruct, 2,300 pairs (see README; expanded 17 Dec 2026).
 
 Kaggle-ready single script. In a Kaggle notebook (GPU T4):
     !pip install -q "transformers>=4.46" "peft>=0.13" "trl>=0.12" "torchao>=0.16" datasets accelerate
@@ -95,7 +95,7 @@ def evaluate(model, tok, eval_path):
     score = 100 * hits / total if total else 0
     print(f"\nEVAL keyword hit rate: {hits}/{total} ({score:.1f}%) on {len(examples)} prompts")
     print(f"EVAL hard pass rate (expected hit, no forbidden): {passed}/{len(examples)} "
-          f"({100*passed/len(examples):.1f}%)  [v1 was 59.1% keyword on easier 50]")
+          f"({100*passed/len(examples):.1f}%)")
     for c, (pp, nn) in sorted(per_cat.items()): print(f"  {c}: {pp}/{nn}")
     for q, g in failures: print("MISS:", q, "->", g)
     return {"keyword_hits": hits, "keyword_total": total, "score_pct": score, "hard_pass": passed, "hard_total": len(examples), "hard_pass_pct": 100*passed/len(examples) if examples else 0, "per_category": {c: v for c, v in per_cat.items()}}
