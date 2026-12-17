@@ -1,0 +1,7 @@
+# Kaggle T4 image usually preinstalls these; install only if missing.
+torch
+transformers>=4.44
+peft>=0.12
+accelerate>=0.33
+datasets>=2.20
+huggingface_hub>=0.24
