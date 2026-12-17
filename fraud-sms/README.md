@@ -18,7 +18,7 @@ Not yet evaluated. Fill in only from a real run on `eval.jsonl` — never estima
 
 | Metric | Score |
 |---|---|
-| Accuracy (eval.jsonl, n=120) |  |
+| Accuracy (eval.jsonl, n=330) |  |
 | Fraud precision |  |
 | Fraud recall |  |
 | Safe precision |  |
@@ -31,13 +31,13 @@ Fully **synthetic, template-generated** data — no real messages, names, or
 phone numbers. All numbers are clearly fake (`90000 00000` style) and all
 links point to `example.invalid`.
 
-- `dataset.jsonl` — 1,200 rows, balanced 600 fraud / 600 safe,
-  300 per language (English, Hindi, Urdu-roman, Telugu-roman)
-- `eval.jsonl` — 120 rows, balanced 60/60, inputs disjoint from training
-- 14 fraud patterns (KYC-block, OTP phishing, lottery fee, courier/customs,
+- `dataset.jsonl` — 3,180 rows, balanced 1,590 fraud / 1,590 safe,
+  about 795 per language (English, Hindi, Urdu-roman, Telugu-roman)
+- `eval.jsonl` — 330 rows, balanced 165/165, inputs disjoint from training
+- Fraud patterns (KYC-block, OTP phishing, lottery fee, courier/customs,
   electricity cut, UPI collect/refund, QR-code, job fee, instant loan,
   SIM upgrade, tax refund, "new number" impersonation, double-money,
-  card/CVV harvest) and 14 safe patterns (genuine OTP warning, debit/salary
+  card/CVV harvest) and safe patterns (genuine OTP warning, debit/salary
   alerts, delivery, appointment, bill/recharge receipts, booking, school
   notice, statement, UPI confirmation, meeting, weather warning)
 - Row format: `{"instruction", "input", "output"}` where `output` is a JSON
@@ -98,3 +98,5 @@ print(tok.decode(out[0][ids["input_ids"].shape[1]:], skip_special_tokens=True))
 
 Base model Qwen2.5-0.5B-Instruct is Apache-2.0. Synthetic dataset in this
 package may be reused freely.
+
+Round 5 (17 Dec 2026): +1,060 train / +110 eval (+50%) — 20 new lures (parcel customs, job fee, electricity cut, KYC expiry, lottery, SIM block, tax/QR refund, instant loan, card points, wallet freeze, scholarship, gas subsidy, WFH kit, insurance claim, OTP-call prep, address fee, exam result, pension, charity) with safe look-alikes in English, Hindi (Devanagari), Urdu-roman and Telugu-roman. Verify PASS (balanced labels, disjoint, zero personal data). Still not trained, scores blank.

@@ -59,7 +59,7 @@ def personal_data_hits(text):
     return hits
 
 
-def audit(name, rows, min_rows, exact_rows=None):
+def audit(name, rows, min_rows, exact_rows=None, min_unique=0):
     labels, langs = Counter(), Counter()
     inputs = [r.get("input", "") for r in rows]
     for r in rows:
@@ -88,6 +88,8 @@ def audit(name, rows, min_rows, exact_rows=None):
     check(labels["fraud"] == labels["safe"] and labels["fraud"] > 0,
           f"{name}: balanced labels {dict(labels)}")
     check(len(set(inputs)) == len(inputs), f"{name}: no duplicate inputs")
+    uniq_out = len({r.get("output", "") for r in rows})
+    check(uniq_out >= min_unique, f"{name}: unique outputs {uniq_out} >= {min_unique}")
     print(f"     {name} languages: {dict(sorted(langs.items()))}")
     for lang in ("en", "hi", "ur-roman", "te-roman"):
         check(langs[lang] >= len(rows) // 8, f"{name}: language {lang} present ({langs[lang]})")
@@ -95,8 +97,8 @@ def audit(name, rows, min_rows, exact_rows=None):
 
 
 def main():
-    train_inputs = audit("dataset.jsonl", load("dataset.jsonl"), min_rows=1000)
-    eval_inputs = audit("eval.jsonl", load("eval.jsonl"), min_rows=120, exact_rows=120)
+    train_inputs = audit("dataset.jsonl", load("dataset.jsonl"), min_rows=3280, min_unique=100)
+    eval_inputs = audit("eval.jsonl", load("eval.jsonl"), min_rows=340, min_unique=35)
     overlap = train_inputs & eval_inputs
     check(not overlap, f"train/eval disjoint (overlap={len(overlap)})")
     if errors:
