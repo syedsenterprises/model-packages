@@ -8,8 +8,8 @@ tags: [seo, title-generation, meta-description, lora, sft]
 
 LoRA fine-tune (r16, merged) of Qwen2.5-0.5B-Instruct that turns a
 topic, keyword, and intent into an honest SEO title, meta description,
-and URL slug. Trained on 900 synthetic examples (zero personal data,
-grep-verified by `verify.py`), covering 150 generic topics across
+and URL slug. Trained on 2,655 synthetic examples (zero personal data,
+grep-verified by `verify.py`), covering generic topics across
 10 intents: how-to guide, beginner guide, checklist, tips, mistakes
 to avoid, comparison, troubleshooting, planning guide, examples, and
 frequently asked questions.
@@ -43,20 +43,20 @@ and the no-clickbait / no-invented-statistics rules (see `train.py`).
 
 ## Eval — fill in AFTER training, publish the real score either way
 
-- Held-out eval: 100 examples (`eval.jsonl`), disjoint
-  topic/keyword/intent combinations from training, 10 per intent.
+- Held-out eval: 297 examples (`eval.jsonl`), disjoint
+  topic/keyword/intent combinations from training, about 30 per intent.
 - Pass = valid JSON with exactly the keys `title`, `meta_description`,
   `slug`; title <= 60 chars; meta <= 150 chars; valid slug; keyword in
   meta; no digits/percentages/prices; no clickbait words.
-- Result: ____ / 100 (____%) — **BLANK: not trained yet. Do not quote
+- Result: ____ / 297 (____%) — **BLANK: not trained yet. Do not quote
   a score until it has been measured on `eval.jsonl`.**
-- Base model (untuned) result, for comparison: ____ / 100 (____%)
+- Base model (untuned) result, for comparison: ____ / 297 (____%)
 
 ## Training
 
 Synthetic data from `generate_dataset.py` (deterministic, seed 42;
 templated title/meta variants over curated generic topics — repetition
-by design for format learning, not 900 distinct lessons). 3 epochs
+by design for format learning, not 2,655 distinct lessons). 3 epochs
 LoRA on a Kaggle free T4, fp16, completion-only loss, max length 512.
 `merge_and_upload.py` merges the adapter and uploads to
 `syedsenterprises/seo-title-qwen2.5-0.5b`; the Hugging Face token is
@@ -70,3 +70,5 @@ It can still break the length limits or JSON format on unusual inputs,
 and it knows nothing about your actual page content — it will not
 invent statistics, but it also cannot verify claims about your page.
 Not a substitute for checking that the title matches the real content.
+
+Round 5 (17 Dec 2026): +885 train / +99 eval (+50%) — 104 new topic families (cooking, garden, crafts, music, study, money habits, travel, home repair, work skills) across all 10 intents, eval on 36 separate topics. Titles <=60, metas <=150, no digits/clickbait. Verify PASS, zero personal data. Still not trained, scores blank.

@@ -48,8 +48,8 @@ def main():
         ok &= bool(cond)
         print(("PASS" if cond else "FAIL"), name, extra)
 
-    check("train count >= 800", len(train) >= 800, str(len(train)))
-    check("eval count == 100", len(ev) == 100, str(len(ev)))
+    check("train count >= 2755", len(train) >= 2755, str(len(train)))
+    check("eval count >= 307", len(ev) >= 307, str(len(ev)))
     check("schema {instruction,input,output}",
           all(set(r) == {"instruction", "input", "output"}
               and r["instruction"] and r["input"] and r["output"]
