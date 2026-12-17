@@ -53,10 +53,13 @@ def main():
     dataset = load("dataset.jsonl")
     eval_rows = load("eval.jsonl")
 
-    if len(dataset) < 800:
-        errors.append(f"dataset has {len(dataset)} rows, need >= 800")
-    if len(eval_rows) != 100:
-        errors.append(f"eval has {len(eval_rows)} rows, need exactly 100")
+    if len(dataset) < 2800:
+        errors.append(f"dataset has {len(dataset)} rows, need >= 2800")
+    if len(eval_rows) < 310:
+        errors.append(f"eval has {len(eval_rows)} rows, need >= 310")
+    uniq_out = len({norm(r["output"]) for r in dataset})
+    if uniq_out < 500:
+        errors.append(f"only {uniq_out} unique train outputs, need >= 500")
 
     for name, rows in (("dataset", dataset), ("eval", eval_rows)):
         seen = set()
@@ -99,6 +102,7 @@ def main():
     print(f"eval traps   : {dict(Counter(r.get('category') for r in eval_rows))}")
     print(f"escalations  : {escalations}")
     print(f"overlap      : {len(overlap)}")
+    print(f"unique outputs: train {uniq_out}/{len(dataset)}, eval {len({norm(r['output']) for r in eval_rows})}/{len(eval_rows)}")
 
     if errors:
         print("\nFAIL:")
